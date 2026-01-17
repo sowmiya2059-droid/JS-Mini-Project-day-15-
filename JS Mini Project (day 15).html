@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Project (Day15)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /*1*/
+
+.container {
+    background: white;
+    padding: 20px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #4a90e2;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #327ad6;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    height: 14px;
+}
+
+#successMessage {
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: center;
+}
+/*2*/
+
+.container2 {
+    width: 400px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px rgba(0,0,0,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #327ad6;
+}
+
+.output {
+    background: #f7f7f7;
+    padding: 10px;
+    margin-top: 15px;
+    min-height: 60px;
+    border-radius: 5px;
+}
+
+pre {
+    background: #222;
+    color: rgb(0,255,0);
+    padding: 10px;
+    border-radius: 5px;
+    height: 80px;
+    overflow-y: auto;
+}
+/*3*/
+.container3 {
+    background: white;
+    padding: 20px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #357bd8;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+    height: 18px;
+}
+/*4*/
+.container4 {
+    width: 420px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #d9534f;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c9302c;
+}
+
+pre {
+    background: #222;
+    color: #00ff00;
+    padding: 10px;
+    height: 150px;
+    overflow-y: auto;
+    border-radius: 5px;
+}
+/*5*/
+.container5 {
+    width: 350px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+label {
+    margin-top: 10px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+}
+
+button {
+    width: 100%;
+    background: #4a90e2;
+    color: white;
+    padding: 10px;
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #357bd8;
+}
+
+.error {
+    color: red;
+    height: 14px;
+    font-size: 13px;
+}
+
+#successMsg {
+    text-align: center;
+    color: green;
+    margin-top: 10px;
+    font-weight: bold;
+}
+/*6*/
+.container6 {
+    width: 380px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px rgba(0,0,0,0.2);
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #327bd3;
+}
+
+pre {
+    background: #111;
+    color: #00ff00;
+    padding: 10px;
+    height: 180px;
+    border-radius: 5px;
+    overflow-y: auto;
+}
+
+    </style>
+
+</head>
+<body>
+<h1>Mini Project 1: User Registration Form with Validation & Error</h1>
+    <div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="form">
+        
+        <label>Name</label>
+        <input type="text" id="name">
+        <small class="error" id="nameError"></small>
+
+        <label>Email</label>
+        <input type="text" id="email">
+        <small class="error" id="emailError"></small>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="successMessage"></p>
+</div>
+  
+    <script>
+        document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Clear previous messages
+    document.getElementById("nameError").textContent = "";
+    document.getElementById("emailError").textContent = "";
+    document.getElementById("successMessage").textContent = "";
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    try {
+        // Validate name
+        if (name === "") {
+            throw { field: "nameError", message: "Name is required" };
+        }
+
+        // Validate email
+        if (email === "") {
+            throw { field: "emailError", message: "Email is required" };
+        }
+
+        // Simple email pattern check
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            throw { field: "emailError", message: "Invalid email format" };
+        }
+
+        // If all good
+        document.getElementById("successMessage").textContent = "Form submitted successfully!";
+
+    } catch (err) {
+        document.getElementById(err.field).textContent = err.message;
+    }
+});
+    </script><hr>
+
+<h1>Mini Project 2. API Response Logger</h1>
+    <div class="container">
+    <h2>API Response Logger</h2>
+
+    <button id="fetchBtn">Fetch API Data</button>
+
+    <div id="output" class="output"></div>
+
+    <h3>Stored Errors (LocalStorage)</h3>
+    <pre id="errorLog"></pre>
+</div>
+     <script>
+        document.getElementById("fetchBtn").addEventListener("click", fetchData);
+
+function fetchData() {
+    const output = document.getElementById("output");
+    output.textContent = "Loading...";
+
+    // Example API (change to your API if needed)
+    const API_URL = "https://jsonplaceholder.typicode.com/posts/1";
+
+    try {
+        fetch(API_URL)
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error(API error:` ${res.status}`);
+                }
+                return res.json();
+            })
+            .then(data => {
+                // Log success
+                console.log("Success:", data);
+                output.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(err => {
+                // Log and store error
+                console.error("API Failed:", err.message);
+                storeError(err.message);
+                output.textContent = "API Error occurred. Check logs below.";
+                showStoredErrors();
+            });
+    } 
+    catch (error) {
+        // Catch unexpected errors
+        storeError(error.message);
+        output.textContent = "Unexpected error occurred.";
+        showStoredErrors();
+    }
+}
+
+
+// Store errors in LocalStorage
+function storeError(errorMsg) {
+    const existing = JSON.parse(localStorage.getItem("apiErrors")) || [];
+    
+    const newError = {
+        message: errorMsg,
+        time: new Date().toLocaleString()
+    };
+
+    existing.push(newError);
+    localStorage.setItem("apiErrors", JSON.stringify(existing));
+}
+
+
+// Display stored errors
+function showStoredErrors() {
+    const errorLog = document.getElementById("errorLog");
+    const errors = JSON.parse(localStorage.getItem("apiErrors")) || [];
+    errorLog.textContent = JSON.stringify(errors, null, 2);
+}
+
+// Display errors on load
+showStoredErrors();
+     </script> <hr>
+     
+<h1>Mini Project 3: Calculator with Error Handling</h1>
+    <div class="container">
+    <h2>Division Calculator</h2>
+
+    <label>Number 1:</label>
+    <input type="number" id="num1">
+    <small class="error" id="error1"></small>
+
+    <label>Number 2:</label>
+    <input type="number" id="num2">
+    <small class="error" id="error2"></small>
+
+    <button id="calcBtn">Divide</button>
+
+    <h3>Result:</h3>
+    <p id="result"></p>
+</div>
+
+    <script>
+        document.getElementById("calcBtn").addEventListener("click", () => {
+    const num1 = document.getElementById("num1").value.trim();
+    const num2 = document.getElementById("num2").value.trim();
+
+    const result = document.getElementById("result");
+    const error1 = document.getElementById("error1");
+    const error2 = document.getElementById("error2");
+
+    // Reset errors
+    error1.textContent = "";
+    error2.textContent = "";
+    result.textContent = "";
+
+    try {
+        // Empty input check
+        if (num1 === "") throw { field: "error1", message: "Enter first number" };
+        if (num2 === "") throw { field: "error2", message: "Enter second number" };
+
+        // Number validation
+        if (isNaN(num1)) throw { field: "error1", message: "Invalid number" };
+        if (isNaN(num2)) throw { field: "error2", message: "Invalid number" };
+
+        const n1 = Number(num1);
+        const n2 = Number(num2);
+
+        // Division by zero check
+        if (n2 === 0) throw { field: "error2", message: "Cannot divide by zero" };
+
+        // Perform division
+        const answer = n1 / n2;
+        result.textContent =` Result: ${answer}`;
+        
+    } catch (err) {
+        document.getElementById(err.field).textContent = err.message;
+    }
+});
+    </script><hr>
+
+<h1>Mini Project 4: Debugging Dashboard</h1>
+    <div class="container">
+    <h2>Error Logger Demo</h2>
+
+    <button id="generateErrorBtn">Generate Error</button>
+
+    <h3>Error Logs (LocalStorage)</h3>
+    <pre id="errorLog"></pre>
+</div>
+
+   <script>
+    document.getElementById("generateErrorBtn").addEventListener("click", () => {
+    try {
+        // Deliberately trigger an error
+        let a = nonexistentVariable + 5;
+    } catch (error) {
+        logError(error);
+        displayErrors();
+    }
+});
+
+// Function to log error
+function logError(error) {
+    console.error("Logged Error:", error.message);
+
+    const storedErrors = JSON.parse(localStorage.getItem("errorLogs")) || [];
+
+    storedErrors.push({
+        message: error.message,
+        time: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("errorLogs", JSON.stringify(storedErrors));
+}
+
+// Display errors from LocalStorage
+function displayErrors() {
+    const errorLog = document.getElementById("errorLog");
+    const logs = JSON.parse(localStorage.getItem("errorLogs")) || [];
+
+    errorLog.textContent = JSON.stringify(logs, null, 2);
+}
+
+// Load existing logs on page load
+displayErrors();
+   </script><hr>
+
+<h1>Mini Projects 5: Form Validator with Custom Errors</h1>
+    <div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="form">
+
+        <label>Name</label>
+        <input type="text" id="name">
+        <small class="error" id="nameError"></small>
+
+        <label>Age</label>
+        <input type="number" id="age">
+        <small class="error" id="ageError"></small>
+
+        <label>Email</label>
+        <input type="text" id="email">
+        <small class="error" id="emailError"></small>
+
+        <label>Password</label>
+        <input type="password" id="password">
+        <small class="error" id="passwordError"></small>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="successMsg"></p>
+</div>
+    
+     <script>
+        // Custom Error Classes
+class InvalidNameError extends Error {}
+class InvalidAgeError extends Error {}
+class InvalidEmailError extends Error {}
+class WeakPasswordError extends Error {}
+
+document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Inputs
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Error elements
+    const nameErr = document.getElementById("nameError");
+    const ageErr = document.getElementById("ageError");
+    const emailErr = document.getElementById("emailError");
+    const passErr = document.getElementById("passwordError");
+    const successMsg = document.getElementById("successMsg");
+
+    // Clear previous messages
+    nameErr.textContent = "";
+    ageErr.textContent = "";
+    emailErr.textContent = "";
+    passErr.textContent = "";
+    successMsg.textContent = "";
+
+    try {
+        // Name validation
+        if (name === "") throw new InvalidNameError("Name cannot be empty");
+
+        // Age validation
+        const ageNum = Number(age);
+        if (isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
+            throw new InvalidAgeError("Age must be a number between 18 and 100");
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            throw new InvalidEmailError("Invalid email format");
+        }
+
+        // Password validation
+        if (password.length < 6) {
+            throw new WeakPasswordError("Password must be at least 6 characters");
+        }
+
+        // Success
+        successMsg.textContent = "Registration successful!";
+        
+    } catch (err) {
+        if (err instanceof InvalidNameError) nameErr.textContent = err.message;
+        else if (err instanceof InvalidAgeError) ageErr.textContent = err.message;
+        else if (err instanceof InvalidEmailError) emailErr.textContent = err.message;
+        else if (err instanceof WeakPasswordError) passErr.textContent = err.message;
+        else console.error(err);
+    }
+});
+     </script><hr>
+
+<h1>Mini Projects 6: Error Logging System (Console Dashboard)</h1>
+    <div class="container">
+    <h2>Custom Logger System</h2>
+
+    <label>Log Message:</label>
+    <input type="text" id="logMessage" placeholder="Enter message...">
+
+    <label>Log Type:</label>
+    <select id="logType">
+        <option value="log">Log</option>
+        <option value="warn">Warning</option>
+        <option value="error">Error</option>
+    </select>
+
+    <button id="addBtn">Add Log</button>
+
+    <h3>Stored Logs</h3>
+    <pre id="logOutput"></pre>
+
+</div>
+    <script>
+const logStorage = []; // store logs here
+
+document.getElementById("addBtn").addEventListener("click", () => {
+    const message = document.getElementById("logMessage").value.trim();
+    const type = document.getElementById("logType").value;
+    const logOutput = document.getElementById("logOutput");
+
+    if (message === "") {
+        alert("Message cannot be empty.");
+        return;
+    }
+
+    // Create log object
+    const logEntry = {
+        message: message,
+        type: type,
+        timestamp: new Date().toLocaleString()
+    };
+
+    // Log based on type
+    if (type === "log") console.log(message);
+    if (type === "warn") console.warn(message);
+    if (type === "error") console.error(message);
+
+    // Store log
+    logStorage.push(logEntry);
+
+    // Display logs on UI
+    logOutput.textContent = JSON.stringify(logStorage, null, 2);
+
+    // Clear input
+    document.getElementById("logMessage").value = "";
+});
+    </script>     
+    
+</body>
+</html>
